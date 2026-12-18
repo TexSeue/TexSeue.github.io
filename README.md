@@ -1,6 +1,8 @@
-# Jin Wenrui — Portfolio 2026（暗色动效版）
+# Test — Portfolio 2026（暗色动效版）
 
-**已上线：https://texseue.github.io/** ｜ 仓库：https://github.com/TexSeue/TexSeue.github.io
+**已上线：https://texseue.github.io/**
+
+当前页面内容已全部替换为占位文字 `Test`（个人信息已清空）。
 
 单页网站：首页往下滚就是全部内容（Hero → 跑马灯 → About → Selected Work → Contact → Footer）。
 上一版浅色编辑风保存在 git 分支 `v1-light`，需要时可以拿回来。
@@ -25,9 +27,8 @@
 
 | 现在是 | 改成 |
 |---|---|
-| `your@email.com`（3 处：Contact 大字链接、Email 行、About 的基本信息表） | 你的邮箱 |
-| `@yourname`（Instagram、Bilibili 两行） | 你的账号，以及对应链接 |
-| 三个作品的 `WALL` / `Type Report` / `Field`、简介、标签 | 你自己的作品信息（现在是草稿） |
+| 页面里所有 `Test`（标题、自我介绍、基本信息、三个作品、页脚） | 你的真实内容 |
+| `test@example.com`、GitHub / Instagram / Bilibili 链接（现指向首页） | 你的真实联系方式 |
 | 三张渐变色卡片 | 换成真实图片，见下一节 |
 
 About 大字段落、基本信息表也在 `index.html` 里，直接改文字即可。

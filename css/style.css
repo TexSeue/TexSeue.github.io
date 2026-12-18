@@ -1,0 +1,221 @@
+/* =========================================================
+   样式表 style.css —— 四个页面共用这一份
+   想改颜色，只改下面 :root 里的几个值就行
+   ========================================================= */
+
+:root {
+  --paper:  #FAF8F3;   /* 页面底色（米白纸色） */
+  --ink:    #17150F;   /* 主要文字颜色（墨色） */
+  --muted:  #6E6759;   /* 次要文字（说明、年份） */
+  --line:   #DDD6C6;   /* 细线颜色 */
+  --accent: #8A5A12;   /* 强调色（麦金），用在链接下划线、编号 */
+  --wheat:  #E4C06A;   /* 浅麦色，用在图片占位块 */
+
+  --serif: "Iowan Old Style", "Songti SC", Georgia, serif;
+  --sans:  -apple-system, "SF Pro Text", "Helvetica Neue", "PingFang SC", sans-serif;
+  --mono:  ui-monospace, "SF Mono", Menlo, monospace;
+
+  --max: 1080px;       /* 内容最宽 */
+  --pad: clamp(20px, 5vw, 64px);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+img { max-width: 100%; display: block; }
+
+/* ---------- 顶部导航 ---------- */
+.site-head {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 22px var(--pad);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font-family: var(--serif);
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+.brand span { color: var(--muted); font-family: var(--sans); font-size: 12px; margin-left: 8px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+.nav { display: flex; gap: 22px; font-size: 14px; }
+.nav a { text-decoration: none; color: var(--muted); padding-bottom: 2px; border-bottom: 1px solid transparent; }
+.nav a:hover { color: var(--ink); }
+.nav a.active { color: var(--ink); border-bottom-color: var(--accent); }
+
+/* ---------- 页面主体 ---------- */
+main { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+
+.label {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ---------- 首页 ---------- */
+.intro {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  padding: clamp(48px, 9vw, 110px) 0 clamp(40px, 6vw, 80px);
+  border-bottom: 1px solid var(--line);
+}
+
+.intro h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(56px, 12vw, 148px);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.intro h1 em { font-style: italic; color: var(--accent); }
+
+.intro .lede {
+  max-width: 46ch;
+  font-size: clamp(17px, 1.6vw, 21px);
+  margin: 0;
+  color: #2B2822;
+}
+
+.intro .cn {
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--muted);
+  margin-top: -12px;
+}
+
+/* 作品索引列表 */
+.block { padding: clamp(40px, 6vw, 72px) 0; border-bottom: 1px solid var(--line); }
+.block:last-of-type { border-bottom: none; }
+
+.block-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 26px; }
+
+.work-list { list-style: none; margin: 0; padding: 0; }
+.work-list li { border-top: 1px solid var(--line); }
+.work-list li:last-child { border-bottom: 1px solid var(--line); }
+
+.work-list a {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: baseline;
+  gap: 20px;
+  padding: 22px 4px;
+  text-decoration: none;
+  transition: padding 0.25s ease, background 0.25s ease;
+}
+.work-list a:hover { padding-left: 14px; background: #F2EEE4; }
+
+.work-list .num { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+.work-list .ttl { font-family: var(--serif); font-size: clamp(22px, 3vw, 34px); line-height: 1.15; }
+.work-list .meta { font-family: var(--mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; }
+
+/* 两栏文字区 */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 72px); }
+
+/* "现在" 小卡片 */
+.note {
+  border: 1px solid var(--line);
+  background: #FFFDF7;
+  padding: 26px 28px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.note strong { color: var(--ink); font-weight: 600; }
+
+/* ---------- 内页标题 ---------- */
+.page-head { padding: clamp(48px, 8vw, 96px) 0 clamp(28px, 4vw, 48px); border-bottom: 1px solid var(--line); }
+.page-head h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 6vw, 72px); line-height: 1; margin: 10px 0 14px; letter-spacing: -0.01em; }
+.page-head p { max-width: 56ch; color: var(--muted); margin: 0; }
+
+/* ---------- 作品页 ---------- */
+.project { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(22px, 4vw, 56px); padding: clamp(34px, 5vw, 56px) 0; border-bottom: 1px solid var(--line); align-items: start; }
+.project:last-child { border-bottom: none; }
+
+.thumb {
+  aspect-ratio: 16 / 10;
+  background: var(--wheat);
+  display: flex;
+  align-items: flex-end;
+  padding: 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4A3A14;
+  overflow: hidden;
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+.project h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 3vw, 34px); margin: 0 0 6px; line-height: 1.15; }
+.project .role { font-family: var(--mono); font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin: 0 0 14px; }
+.project p { margin: 0 0 12px; color: #2B2822; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.tags span { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; border: 1px solid var(--line); padding: 3px 9px; color: var(--muted); }
+
+/* ---------- 关于页 ---------- */
+.about-grid { display: grid; grid-template-columns: 300px 1fr; gap: clamp(24px, 4vw, 64px); padding: clamp(36px, 5vw, 64px) 0; border-bottom: 1px solid var(--line); align-items: start; }
+
+.portrait {
+  aspect-ratio: 4 / 5;
+  background: #EAE4D4;
+  display: flex; align-items: flex-end; padding: 14px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+  overflow: hidden;
+}
+.portrait img { width: 100%; height: 100%; object-fit: cover; }
+
+.about-grid h2 { font-family: var(--serif); font-weight: 400; font-size: 26px; margin: 0 0 16px; }
+.about-grid p { margin: 0 0 14px; max-width: 60ch; }
+
+.facts { list-style: none; padding: 0; margin: 30px 0 0; border-top: 1px solid var(--line); }
+.facts li { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.facts .k { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+
+/* ---------- 联系页 ---------- */
+.contact-big { font-family: var(--serif); font-size: clamp(28px, 5vw, 56px); line-height: 1.2; padding: clamp(36px, 6vw, 72px) 0; border-bottom: 1px solid var(--line); }
+.contact-big a { text-decoration: none; border-bottom: 2px solid var(--wheat); }
+.contact-big a:hover { border-bottom-color: var(--accent); color: var(--accent); }
+
+.link-list { list-style: none; padding: 0; margin: 0; }
+.link-list li { border-bottom: 1px solid var(--line); }
+.link-list a { display: flex; justify-content: space-between; padding: 18px 4px; text-decoration: none; font-size: 17px; }
+.link-list a:hover { background: #F2EEE4; }
+.link-list .arrow { color: var(--accent); font-family: var(--mono); }
+
+/* ---------- 页脚 ---------- */
+.site-foot { max-width: var(--max); margin: 0 auto; padding: 40px var(--pad) 56px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- 小屏幕（手机） ---------- */
+@media (max-width: 760px) {
+  .nav { gap: 14px; font-size: 13px; }
+  .brand span { display: none; }
+  .work-list a { grid-template-columns: 32px 1fr; }
+  .work-list .meta { grid-column: 2; }
+  .two-col, .project, .about-grid { grid-template-columns: 1fr; }
+  .about-grid .portrait { max-width: 240px; }
+  .facts li { grid-template-columns: 1fr; gap: 2px; }
+}

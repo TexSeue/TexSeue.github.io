@@ -2,6 +2,19 @@
 
 四个页面、一个样式表，纯 HTML + CSS，不用装任何软件。
 
+## 已上线（GitHub Pages）
+
+- **网址：https://texseue.github.io/**
+- 仓库：https://github.com/TexSeue/TexSeue.github.io（public）
+
+改完文件后怎么更新线上版本：在 `my_website` 文件夹里打开「终端」（或直接跟我说），执行
+
+```bash
+git add -A && git commit -m "update website" && git push
+```
+
+约 1 分钟后刷新生效。也可以直接在 github.com 仓库页面里点 Add file → Upload files 传新文件。
+
 ## 文件夹里都是什么
 
 | 文件 | 是什么 |

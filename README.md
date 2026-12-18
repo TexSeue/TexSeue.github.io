@@ -55,10 +55,11 @@ About 大字段落、基本信息表也在 `index.html` 里，直接改文字即
 `css/style.css` 最上面：
 
 ```css
---bg:      #0A0A0B;   /* 页面底色 */
---ink:     #EDEAE2;   /* 主文字 */
---accent:  #D9B25F;   /* 麦金（WEN、talk.、进度条） */
---accent-2:#F0D48B;   /* hover 时的浅麦金 */
+--bg:      #14171A;   /* 页面底色（蓝调炭黑） */
+--ink:     #F2F3EE;   /* 主文字 */
+--accent:  #C8FF3D;   /* 酸性青柠 */
+--accent-2:#E4FF73;   /* hover 时的浅青柠 */
+--grad:    linear-gradient(100deg, #C8FF3D 0%, #E4FF73 55%, #A6FF6E 100%); /* 进度条 / 大字渐变的渐变条 */
 ```
 
 改完保存，刷新浏览器即可。

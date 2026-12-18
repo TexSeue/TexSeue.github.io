@@ -81,7 +81,7 @@
   }
 
   /* ======================================================================
-     4. 粒子 canvas（麦色微尘）
+     4. 粒子 canvas（青柠微尘）
      ====================================================================== */
   const canvas = document.getElementById('dust');
   if (canvas && !reduce) {
@@ -125,7 +125,7 @@
         const near = Math.max(0, 1 - Math.hypot(p.x - mouse.x, p.y - mouse.y) / 170);
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r + near * 1.4, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(217,178,95,${(p.a + near * 0.5).toFixed(3)})`;
+        ctx.fillStyle = `rgba(200,255,61,${(p.a + near * 0.5).toFixed(3)})`;
         ctx.fill();
       }
       raf = requestAnimationFrame(draw);

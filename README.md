@@ -1,86 +1,87 @@
-# 我的网站 · 使用说明
+# Jin Wenrui — Portfolio 2026（暗色动效版）
 
-四个页面、一个样式表，纯 HTML + CSS，不用装任何软件。
+**已上线：https://texseue.github.io/** ｜ 仓库：https://github.com/TexSeue/TexSeue.github.io
 
-## 已上线（GitHub Pages）
+单页网站：首页往下滚就是全部内容（Hero → 跑马灯 → About → Selected Work → Contact → Footer）。
+上一版浅色编辑风保存在 git 分支 `v1-light`，需要时可以拿回来。
 
-- **网址：https://texseue.github.io/**
-- 仓库：https://github.com/TexSeue/TexSeue.github.io（public）
-
-改完文件后怎么更新线上版本：在 `my_website` 文件夹里打开「终端」（或直接跟我说），执行
-
-```bash
-git add -A && git commit -m "update website" && git push
-```
-
-约 1 分钟后刷新生效。也可以直接在 github.com 仓库页面里点 Add file → Upload files 传新文件。
-
-## 文件夹里都是什么
+## 文件都是什么
 
 | 文件 | 是什么 |
 |---|---|
-| `index.html` | 首页（打开网站看到的第一页） |
-| `works.html` | 作品页 |
-| `about.html` | 关于我 |
-| `contact.html` | 联系我 |
-| `css/style.css` | 全部样式（颜色、字号、排版都在这） |
-| `images/` | 放图片（作品图、头像） |
-| `打开网站.command` | 双击就能在浏览器里打开网站 |
+| `index.html` | 全部内容（单页） |
+| `css/style.css` | 全部样式；顶部 `:root` 里改颜色 |
+| `js/main.js` | 全部动效（加载动画、光标、粒子、横向滚动、逐词点亮） |
+| `vendor/` | 第三方库：GSAP、ScrollTrigger、SplitText、Lenis（本地文件，不联网也能跑） |
+| `fonts/` | 4 个字体文件（Inter Tight / Instrument Serif / JetBrains Mono，都是免费开源字体） |
+| `images/` | 放作品图、头像 |
+| `打开网站.command` | 双击在浏览器打开本地版本 |
 
-## 怎么做（按顺序）
+## 先看现在的样子
 
-**1. 先看现在的样子**
+双击 `打开网站.command`；（重新）加载时会先播一个 0→100 的开场动画，然后字号和视频按顺序入场。
 
-- 方法一：在这个文件夹里双击 `打开网站.command`，浏览器会自动打开首页。
-- 方法二：按住 `index.html` 点右键 → 打开方式 → 选 Chrome / Safari。
+## 要改的占位内容（搜关键词就能找到）
 
-**2. 改文字**
+| 现在是 | 改成 |
+|---|---|
+| `your@email.com`（3 处：Contact 大字链接、Email 行、About 的基本信息表） | 你的邮箱 |
+| `@yourname`（Instagram、Bilibili 两行） | 你的账号，以及对应链接 |
+| 三个作品的 `WALL` / `Type Report` / `Field`、简介、标签 | 你自己的作品信息（现在是草稿） |
+| 三张渐变色卡片 | 换成真实图片，见下一节 |
 
-1. 按 `Command + 空格`，输入「文本编辑」回车。
-2. 在文本编辑里按 `Command + O`，选这个文件夹里的 `index.html`。
-3. 把 `【】` 里的字换成你自己的，保存（`Command + S`）。
-4. 回到浏览器刷新（`Command + R`）。
+About 大字段落、基本信息表也在 `index.html` 里，直接改文字即可。
 
-> 如果「文本编辑」把页面存成了 .rtf 而不是 .html：在文本编辑菜单里「格式 → 制作纯文本」，再保存。
-> 实在打不开，直接跟我说，我帮你改。
+## 换作品图（重要）
 
-**3. 放图片**
+在 `index.html` 里找 `作品 01` 这一段：
 
-1. 把图片拖进 `images` 文件夹，改成简单英文名（如 `work1.jpg`，不要用中文名和空格）。
-2. 打开 `works.html`（或 `about.html`），找到这几行：
-   ```html
-   <!-- <img src="images/work1.jpg" alt="作品一的画面"> -->
-   IMAGE PLACEHOLDER — 1600 × 1000
-   ```
-3. 删掉 `<!--` 和 `-->`，再删掉下一行的 `IMAGE PLACEHOLDER — 1600 × 1000`，保存。图片就出来了。
-4. 作品图建议 1600×1000 横图（16:10），头像 800×1000 竖图（4:5），自动裁切不会变形。
-
-**4. 改颜色 / 字号**
-
-打开 `css/style.css`，最上面有：
-```css
---paper:  #FAF8F3;   /* 页面底色 */
---ink:    #17150F;   /* 文字颜色 */
---accent: #8A5A12;   /* 强调色 */
+```html
+<!-- <img src="images/work1.jpg" alt="WALL 的画面"> -->
+<div class="visual-img visual-img--a" aria-hidden="true"></div>
+<span class="visual-caption">WALL — 1600 × 1000</span>
 ```
-把 `#` 后面的六位颜色码换掉就行（可以上网搜「颜色选择器」挑一个复制过来）。
 
-**5. 交作业**
+1. 把图放进 `images/`，文件名用英文（`work1.jpg`、`work2.jpg`、`work3.jpg`）。
+2. 去掉 `<!--` 和 `-->`。
+3. 删掉 `<div class="visual-img ...">...</div>` 那一整行。
+4. 把 `visual-caption` 里的文字改成图名/尺寸。
 
-对这个文件夹点右键 → 压缩「my_website」→ 得到 `my_website.zip`，上传即可。
-（压缩包是系统自动生成的，如果在文件夹外面多出 `__MACOSX` 文件夹，忽略它。）
+作品图建议 1600×1000（16:10），页面会自动裁切并加一点横向视差。
 
-## 可以免费上线（如果老师要链接）
+## 改颜色
 
-- **Netlify Drop**：打开 `app.netlify.com/drop`，把整个 `my_website` 文件夹拖进页面，几秒就会给一个网址，免费。以后改完再拖一次就更新了。
-- **GitHub Pages**：需要注册 GitHub，稍麻烦一点，需要时我带你做。
+`css/style.css` 最上面：
 
-## 还没做的东西
+```css
+--bg:      #0A0A0B;   /* 页面底色 */
+--ink:     #EDEAE2;   /* 主文字 */
+--accent:  #D9B25F;   /* 麦金（WEN、talk.、进度条） */
+--accent-2:#F0D48B;   /* hover 时的浅麦金 */
+```
 
-- 留言表单（要发邮件出去必须有后台服务，纯 HTML 做不到；需要的话可以接 Formspree）。
-- 滚动出现动画、深色模式（用 CSS 就能加，但先别急，等确定评分标准再说）。
-- 单独的「作品详情页」——现在三个作品挤在一页，如果作业要求详情页可以拆。
+改完保存，刷新浏览器即可。
 
-## 改之前先备份
+## 更新线上版本
 
-复制整个 `my_website` 文件夹，改名为 `my_website_backup`。改坏了就把它拷回来。
+```bash
+cd ~/Desktop/my_website
+git add -A && git commit -m "update website" && git push
+```
+
+约 1 分钟后刷新生效。
+
+## 技术栈（备查）
+
+- **GSAP 3.15.1** + ScrollTrigger + SplitText（GreenSock 被 Webflow 收购后全部插件已免费）
+- **Lenis 1.3.1** 平滑滚动
+- 粒子背景是手写的 canvas（`js/main.js` 第 4 段），跟随鼠标靠近会变亮，手机自动减量
+- **两个坑，升级库时注意**：
+  1. Lenis 官方 `lenis.min.js` 的压缩代码用了全局变量 `e`，和 SplitText 撞名（会导致 `this.animate.stop is not a function`）。这里的文件已经包了一层 `(function(){ ... })();` 隔离作用域，以后重新下载 Lenis 要保留这层包装。
+  2. CSS 里给 GSAP 动画的元素写 `transform: translateY(105%)` 会被 GSAP 当 px 读，动画到不了位（联系页大字 `talk.` 的 `.b` 层就踩过这个坑）。初始位移改用 `top:100%`，GSAP 只用 `yPercent` 动。
+
+## 系统设置兼容
+
+- 手机 / 触屏：隐藏自定义光标，横向作品滚动自动改为竖排卡片
+- 开「减少动态效果」：关掉加载动画和装饰动效，内容照常显示
+- 无网络：字体和库都在本地，双击也能跑
